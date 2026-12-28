@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#070a12">
+  <title>רשימת סרטים</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="img/icon.png">
+  <link rel="apple-touch-icon" href="img/icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="app-shell">
+    <header class="glass-header">
+      <div class="header-top">
+        <div class="title-group">
+          <h1>הסרטים שלי</h1>
+          <span id="stats" class="stats">0 / 0 נצפו</span>
+        </div>
+        <div class="header-actions">
+          <button id="random-btn" class="icon-btn" type="button" title="מה רואים הערב? (בחירה אקראית)" aria-label="בחר סרט אקראי לצפייה">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="4"></rect>
+              <circle cx="8.5" cy="8.5" r="1.2" fill="currentColor" stroke="none"></circle>
+              <circle cx="15.5" cy="8.5" r="1.2" fill="currentColor" stroke="none"></circle>
+              <circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"></circle>
+              <circle cx="8.5" cy="15.5" r="1.2" fill="currentColor" stroke="none"></circle>
+              <circle cx="15.5" cy="15.5" r="1.2" fill="currentColor" stroke="none"></circle>
+            </svg>
+          </button>
+          <button id="add-btn" class="icon-btn" type="button" title="הוספת סרט" aria-label="הוספת סרט">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </button>
+          <button id="view-toggle" class="icon-btn" type="button" aria-label="החלף תצוגה"></button>
+          <div id="status" class="status-pill">
+            <span class="status-dot"></span>
+            <span class="status-text">מתחבר...</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="progress-track" aria-hidden="true">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+
+      <div class="controls">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" id="search" placeholder="חיפוש לפי שם, שנה, תקציר או במאי..." autocomplete="off">
+          <button id="search-clear" class="search-clear-btn" type="button" aria-label="נקה חיפוש" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="segmented-control" role="tablist" aria-label="סינון לפי סטטוס צפייה">
+          <div class="segmented-indicator" aria-hidden="true"></div>
+          <button data-filter="all" class="active" role="tab" aria-selected="true">הכל</button>
+          <button data-filter="unwatched" role="tab" aria-selected="false">לצפייה</button>
+          <button data-filter="watched" role="tab" aria-selected="false">ראיתי</button>
+        </div>
+
+        <div class="sort-wrap">
+          <svg class="sort-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="15" y2="6"></line>
+            <line x1="3" y1="12" x2="11" y2="12"></line>
+            <line x1="3" y1="18" x2="7" y2="18"></line>
+            <polyline points="17 15 20 18 23 15"></polyline>
+            <line x1="20" y1="6" x2="20" y2="18"></line>
+          </svg>
+          <select id="sort-select" aria-label="מיון סרטים">
+            <option value="rank">סדר הרשימה</option>
+            <option value="rating-desc">דירוג: גבוה לנמוך</option>
+            <option value="year-desc">שנה: חדש לישן</option>
+            <option value="year-asc">שנה: ישן לחדש</option>
+            <option value="title-asc">שם: א'-ב'</option>
+          </select>
+          <svg class="select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
+      </div>
+    </header>
+
+    <div class="category-bar-shell">
+      <div id="category-filters" class="category-bar" role="group" aria-label="סינון לפי קטגוריות"></div>
+    </div>
+
+    <div id="results-summary" class="results-summary" hidden>
+      <span id="results-summary-text"></span>
+      <button id="reset-filters-btn" class="reset-filters-btn" type="button">נקה סינון</button>
+    </div>
+
+    <main id="movie-list"></main>
+
+    <footer class="app-footer">
+      <p><a href="guide.html">הוראות התקנה ושימוש</a></p>
+      <p>הפוסטרים והמידע על הסרטים:</p>
+      <p><a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer"><img class="tmdb-logo" src="img/tmdb.svg" alt="TMDB" width="108" height="14"></a></p>
+      <p dir="ltr" lang="en">This website uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.</p>
+    </footer>
+  </div>
+
+  <div id="movie-modal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-backdrop-blur" aria-hidden="true">
+        <img id="modal-bg-img" src="" alt="">
+      </div>
+
+      <button id="modal-close" class="modal-close-btn" type="button" aria-label="סגור">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="modal-header">
+        <img id="modal-poster" class="modal-poster" src="" alt="">
+        <div class="modal-title-area">
+          <div class="modal-top-badges">
+            <span id="modal-rank" class="meta-pill"></span>
+            <span id="modal-rating" class="meta-pill rating-pill"></span>
+          </div>
+          <h2 id="modal-title" class="modal-title" dir="auto"></h2>
+          <div id="modal-meta" class="modal-meta"></div>
+          <div id="modal-extra-meta" class="modal-extra-meta" hidden></div>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div id="modal-overview-label" class="modal-overview-label">תקציר</div>
+        <p id="modal-overview" class="modal-overview"></p>
+
+        <div class="modal-links">
+          <a id="modal-youtube-link" class="modal-ext-link yt-link" href="#" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+            <span>טריילר ב-YouTube</span>
+          </a>
+          <a id="modal-imdb-link" class="modal-ext-link imdb-link" href="#" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+            <span>IMDb</span>
+          </a>
+          <a id="modal-letterboxd-link" class="modal-ext-link lb-link" href="#" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="8" cy="12" r="3"></circle>
+              <circle cx="16" cy="12" r="3"></circle>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+            <span>Letterboxd</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="modal-watch-btn" class="modal-watch-btn" type="button"></button>
+        <button id="modal-remove-btn" class="modal-remove-btn" type="button" hidden>הסר מהרשימה שלי</button>
+        <div class="modal-nav">
+          <button id="modal-prev" class="modal-nav-btn" type="button" aria-label="הסרט הקודם">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+            <span>הקודם</span>
+          </button>
+          <span id="modal-counter" class="modal-counter"></span>
+          <button id="modal-next" class="modal-nav-btn" type="button" aria-label="הסרט הבא">
+            <span>הבא</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="add-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="add-title" inert>
+    <div class="modal-card">
+      <button id="add-close" class="modal-close-btn" type="button" aria-label="סגור">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <h2 id="add-title" class="modal-title">הוספת סרט</h2>
+
+      <form id="token-form" class="add-form" hidden>
+        <p class="add-hint">כדי לחפש סרטים צריך טוקן אישי וחינמי מ-TMDB. מעתיקים אותו מ<a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener noreferrer">הגדרות ה-API ב-TMDB</a>, מהשדה <bdi>API Read Access Token</bdi>. <a href="guide.html#token">הסבר מלא</a></p>
+        <label class="add-label" for="token-input">הטוקן שלי</label>
+        <input id="token-input" class="add-field" type="password" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+        <button id="token-save" class="modal-watch-btn" type="submit">שמור טוקן</button>
+        <p class="add-hint">הטוקן נשמר רק במכשיר הזה ונשלח רק ל-TMDB.</p>
+      </form>
+
+      <form id="tmdb-form" class="add-form" hidden>
+        <label class="add-label" for="add-category">קטגוריה</label>
+        <select id="add-category" class="add-field"></select>
+        <label class="add-label" for="tmdb-query">שם הסרט או הסדרה</label>
+        <div class="add-search-row">
+          <input id="tmdb-query" class="add-field" type="search" dir="auto" autocomplete="off" enterkeyhint="search" required>
+          <button class="add-action-btn" type="submit">חפש</button>
+        </div>
+      </form>
+
+      <p id="add-message" class="add-message" role="status"></p>
+      <div id="tmdb-results" class="tmdb-results"></div>
+      <button id="token-remove" class="token-remove" type="button" hidden>מחק את הטוקן מהמכשיר</button>
+    </div>
+  </div>
+
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="חזרה למעלה" title="חזרה למעלה">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-hidden="true">
+    <span id="toast-msg" class="toast-msg"></span>
+    <button id="toast-undo" class="toast-undo" type="button">ביטול</button>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script src="js/add-movie.js"></script>
+</body>
+</html>
