@@ -514,7 +514,7 @@
         "tmdb_id": 146,
         "media_type": "movie",
         "runtime": 120,
-        "director": "李安",
+        "director": "אנג לי",
         "genres": [
             "רומנטי",
             "דרמה",
@@ -1680,7 +1680,7 @@
         "tmdb_id": 113,
         "media_type": "movie",
         "runtime": 103,
-        "director": "김기덕",
+        "director": "קים קי-דוק",
         "genres": [
             "דרמה"
         ],
@@ -1698,7 +1698,7 @@
         "tmdb_id": 1280,
         "media_type": "movie",
         "runtime": 88,
-        "director": "김기덕",
+        "director": "קים קי-דוק",
         "genres": [
             "דרמה",
             "רומנטי",
@@ -1738,7 +1738,7 @@
         "tmdb_id": 17593,
         "media_type": "movie",
         "runtime": 111,
-        "director": "장훈",
+        "director": "ג'אנג הון",
         "genres": [
             "אקשן",
             "פשע",
